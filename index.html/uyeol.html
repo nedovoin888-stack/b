@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>uyeol</title>
+    <style>
+body{
+    background:#ffe4ec;
+    text-align:center;
+    font-family:Arial;
+    padding-top:50px;
+}
+
+input{
+    width:250px;
+    padding:10px;
+    margin:8px;
+}
+
+button{
+    padding:10px 20px;
+}
+</style>
+</head>
+<body>
+    <h1>Üye Ol 🎀</h1>
+
+<input id="adsoyad" type="text" placeholder="Ad Soyad"><br>
+
+<input id="takim" type="text" placeholder="Tuttuğun Takım"><br>
+
+<input id="email" type="email" placeholder="E-posta"><br>
+
+<input id="parola" type="password" placeholder="Parola"><br>
+
+<button id="kaydolBtn" >
+Kaydol
+</button>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC-pCpWKEjb8cmZuPre9TW-kcUNEcXyeP4",
+  authDomain: "webproje-4d523.firebaseapp.com",
+  projectId: "webproje-4d523",
+  storageBucket: "webproje-4d523.firebasestorage.app",
+  messagingSenderId: "130035898007",
+  appId: "1:130035898007:web:2586c7c47a31337cf6fbd2"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+document.getElementById("kaydolBtn").addEventListener("click", async () => {
+
+  const adsoyad = document.getElementById("adsoyad").value;
+  const takim = document.getElementById("takim").value;
+  const email = document.getElementById("email").value;
+  const parola = document.getElementById("parola").value;
+
+  try {
+    const userCredential =
+      await createUserWithEmailAndPassword(auth, email, parola);
+
+    await setDoc(doc(db, "uyeler", userCredential.user.uid), {
+      adSoyad: adsoyad,
+      takim: takim,
+      email: email
+    });
+
+    alert("Kayıt başarılı!");
+  } catch (error) {
+    alert("Hata: " + error.message);
+  }
+});
+</script>
+</body>
+</html>
